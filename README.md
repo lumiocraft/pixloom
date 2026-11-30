@@ -2,7 +2,7 @@
 
 A pixel art and sprite animation editor that runs in your browser. No install, no account, no uploads, no dependencies. Your work stays on your machine.
 
-**Try it:** https://__OWNER__.github.io/lumio-pixel/
+**Try it:** https://lumiocraft.github.io/lumio-pixel/
 
 ![Lumio Pixel editing a sprite](docs/editor-demo.gif)
 
@@ -32,7 +32,7 @@ Everything in these images and in the GIF above is real output from the app, cap
 ## Run locally
 
 ```bash
-git clone https://github.com/__OWNER__/lumio-pixel
+git clone https://github.com/lumiocraft/lumio-pixel
 cd lumio-pixel
 python3 -m http.server 8000   # or any static server
 # open http://localhost:8000
