@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumio Pixel: pixel art and animation editor</title>
+<meta name="description" content="Free pixel art and sprite animation editor that runs in your browser. Layers, frames, onion skin, symmetry, GIF and spritesheet export. No account, no uploads.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231b1730'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23ff6fb5'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%2300d1ff'/%3E%3Crect x='3' y='9' width='4' height='4' fill='%23ffd166'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%236ee7a8'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span><b>Lumio Pixel</b></div>
+  <div class="actions">
+    <button id="btnNew" title="New sprite">New</button>
+    <button id="btnOpen" title="Open .lpx project">Open</button>
+    <button id="btnSave" title="Save .lpx project">Save</button>
+    <span class="sep"></span>
+    <button id="btnUndo" title="Undo (Ctrl+Z)">Undo</button>
+    <button id="btnRedo" title="Redo (Ctrl+Y)">Redo</button>
+    <span class="sep"></span>
+    <button id="btnPng" title="Export current frame as PNG">PNG</button>
+    <button id="btnSheet" title="Export spritesheet PNG">Sheet</button>
+    <button id="btnGif" class="primary" title="Export animated GIF">Export GIF</button>
+    <input type="file" id="fileOpen" accept=".lpx,application/json" hidden>
+  </div>
+</header>
+<main class="app">
+  <aside class="tools" id="tools"></aside>
+  <section class="stage">
+    <div class="viewport" id="viewport"><canvas id="canvas"></canvas></div>
+    <div class="status"><span id="stCoord">0, 0</span><span id="stSize"></span><span id="stZoom"></span><span class="hint">Space+drag pans, wheel zooms, right click erases, X swaps colors</span></div>
+  </section>
+  <aside class="side">
+    <section class="panel">
+      <h3>Color</h3>
+      <div class="colors"><button id="fg" title="Primary"></button><button id="bg" title="Secondary"></button><input type="color" id="picker" value="#ff6fb5"></div>
+      <div class="palette" id="palette"></div>
+    </section>
+    <section class="panel">
+      <h3>Brush</h3>
+      <label>Size <input type="range" id="brush" min="1" max="8" value="1"><b id="brushV">1</b></label>
+      <label>Symmetry
+        <select id="sym"><option value="none">Off</option><option value="x">Horizontal</option><option value="y">Vertical</option><option value="xy">Both</option></select></label>
+      <label class="chk"><input type="checkbox" id="filled"> Filled shapes</label>
+      <label class="chk"><input type="checkbox" id="grid" checked> Pixel grid</label>
+    </section>
+    <section class="panel">
+      <h3>Layers <button class="mini" id="addLayer" title="Add layer">+</button><button class="mini" id="delLayer" title="Delete layer">-</button></h3>
+      <ul class="layers" id="layers"></ul>
+    </section>
+    <section class="panel preview">
+      <h3>Preview <label class="fps">fps <input type="number" id="fps" min="1" max="60" value="10"></label></h3>
+      <canvas id="preview" width="96" height="96"></canvas>
+      <div class="row"><button id="play" class="mini wide">Pause</button><label class="chk"><input type="checkbox" id="onion"> Onion skin</label></div>
+    </section>
+  </aside>
+</main>
+<footer class="timeline">
+  <div class="frames" id="frames"></div>
+  <div class="fbtns">
+    <button id="addFrame">+ Frame</button><button id="dupFrame">Duplicate</button><button id="delFrame">Delete</button>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
