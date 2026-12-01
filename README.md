@@ -14,6 +14,10 @@ Draw on layers, animate with frames and onion skin, paint with symmetry, then ex
 
 Everything in these images and in the GIF above is real output from the app, captured in headless Chrome by driving the real UI (clicks, strokes, undo).
 
+## Colours
+
+Warm charcoal with one orange accent, solid fills only, no gradients. Orange marks the active tool and the primary action; the default palette is warm and earth toned so the art matches the frame.
+
 ## Features
 
 - **Tools:** pencil, eraser, flood fill (Shift for global fill), line, rectangle, ellipse, color picker, move layer with wrap-around

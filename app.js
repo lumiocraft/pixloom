@@ -3,9 +3,9 @@ import { encodeGif } from './src/gif.js';
 import { demoSprite } from './src/demo.js';
 
 const $ = (id) => document.getElementById(id);
-const PALETTE = ['#14111f','#3b3361','#6b5fa8','#a79ce0','#ece8ff','#ffffff','#7a2e4d','#d6336c','#ff6fb5','#ffb3d9','#9c3d00','#e8590c','#ffa94d','#ffd166','#ffe8a3','#2b8a3e','#51cf66','#6ee7a8','#b2f2bb','#0b7285','#00d1ff','#99e9f2','#1c4ed8','#4dabf7','#74c0fc','#5f3dc4','#a86bff','#d0bfff','#5c4033','#a0785a','#868e96','#dee2e6'];
+const PALETTE = ['#171513','#3a332b','#6b5d4c','#b3a48f','#f3ece2','#ffffff','#4a1d12','#8c2f14','#e8590c','#ffa94d','#9c3d00','#f97316','#fbbf24','#ffd166','#ffe8a3','#1f5c2e','#2b8a3e','#4ade80','#b2f2bb','#5c4033','#a0785a','#c8a165','#7a4a1e','#d9a441','#e8c39e','#8a5a2b','#d97706','#f5d0a9','#6b4226','#a9714b','#8a8175','#ded5c7'];
 const state = {
-  s: null, f: 0, l: 0, tool: 'pencil', fg: '#ff6fb5', bg: '#14111f', zoom: 12, ox: 0, oy: 0,
+  s: null, f: 0, l: 0, tool: 'pencil', fg: '#f97316', bg: '#171513', zoom: 12, ox: 0, oy: 0,
   brush: 1, sym: 'none', filled: false, grid: true, onion: false, playing: true, hist: new C.History(), drag: null,
 };
 const cv = $('canvas'), ctx = cv.getContext('2d'), vp = $('viewport');
@@ -40,7 +40,7 @@ function render() {
   cv.style.left = state.ox + 'px'; cv.style.top = state.oy + 'px';
   ctx.imageSmoothingEnabled = false;
   const cs = Math.max(1, z / 2);
-  for (let y = 0; y < s.h * 2; y++) for (let x = 0; x < s.w * 2; x++) { ctx.fillStyle = (x + y) & 1 ? '#2c2748' : '#242040'; ctx.fillRect(x * cs, y * cs, cs, cs); }
+  for (let y = 0; y < s.h * 2; y++) for (let x = 0; x < s.w * 2; x++) { ctx.fillStyle = (x + y) & 1 ? '#2a2622' : '#201d1a'; ctx.fillRect(x * cs, y * cs, cs, cs); }
   const draw = (px, alpha) => {
     const t = document.createElement('canvas'); t.width = s.w; t.height = s.h;
     t.getContext('2d').putImageData(new ImageData(px, s.w, s.h), 0, 0);
