@@ -1,4 +1,4 @@
-// Lumio Pixloom core: pure functions, no DOM. Runs in the browser and in Node.
+// Pixloom core: pure functions, no DOM. Runs in the browser and in Node.
 export function createSprite(w = 32, h = 32) {
   return {
     w, h,
@@ -172,7 +172,7 @@ export function serialize(s) {
 }
 export function deserialize(text) {
   const o = JSON.parse(text);
-  if (o.app !== 'pixloom' && o.app !== 'lumio-pixel') throw new Error('Not a Lumio Pixloom file');
+  if (o.app !== 'pixloom' && o.app !== 'lumio-pixel') throw new Error('Not a Pixloom file');
   if (!(o.w > 0 && o.h > 0 && o.w <= 512 && o.h <= 512)) throw new Error('Bad canvas size');
   const s = { w: o.w, h: o.h, layers: o.layers.map(l => ({ name: String(l.name), visible: !!l.visible, opacity: Number(l.opacity) })), frames: [] };
   for (const f of o.frames) {
