@@ -78,3 +78,7 @@ npm test
 ## License
 
 MIT
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
