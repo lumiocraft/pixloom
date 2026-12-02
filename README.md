@@ -1,10 +1,10 @@
-# Lumio Pixel
+# Lumio Pixloom
 
 A pixel art and sprite animation editor that runs in your browser. No install, no account, no uploads, no dependencies. Your work stays on your machine.
 
-**Try it:** https://lumiocraft.github.io/lumio-pixel/
+**Try it:** https://lumiocraft.github.io/pixloom/
 
-![Lumio Pixel editing a sprite](docs/editor-demo.gif)
+![Lumio Pixloom editing a sprite](docs/editor-demo.gif)
 
 Draw on layers, animate with frames and onion skin, paint with symmetry, then export a GIF, a PNG or a spritesheet. The GIF encoder is written from scratch in about 80 lines and is tested against an independent decoder.
 
@@ -31,13 +31,13 @@ Warm charcoal with one orange accent, solid fills only, no gradients. Orange mar
 
 ## Why another pixel editor
 
-[Piskel](https://github.com/piskelapp/piskel) (13k stars) set the bar for a free browser sprite editor. Lumio Pixel keeps what made it popular (zero setup, GIF export, animation preview) and aims for a leaner, more current take: no framework, no build step, native ES modules, a modern interface that works on a phone, symmetry painting and per-layer opacity built in, and a small tested core you can reuse in your own tools.
+[Piskel](https://github.com/piskelapp/piskel) (13k stars) set the bar for a free browser sprite editor. Lumio Pixloom keeps what made it popular (zero setup, GIF export, animation preview) and aims for a leaner, more current take: no framework, no build step, native ES modules, a modern interface that works on a phone, symmetry painting and per-layer opacity built in, and a small tested core you can reuse in your own tools.
 
 ## Run locally
 
 ```bash
-git clone https://github.com/lumiocraft/lumio-pixel
-cd lumio-pixel
+git clone https://github.com/lumiocraft/pixloom
+cd pixloom
 python3 -m http.server 8000   # or any static server
 # open http://localhost:8000
 ```

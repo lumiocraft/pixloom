@@ -50,7 +50,7 @@ function render() {
   draw(C.flatten(s, state.f), 1);
   if (overlay) { ctx.fillStyle = overlay.color; ctx.globalAlpha = 0.85; for (const [x, y] of overlay.pts) ctx.fillRect(x * z, y * z, z, z); ctx.globalAlpha = 1; }
   if (state.grid && z >= 6) {
-    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1; ctx.beginPath();
+    ctx.strokeStyle = '#3b372f'; ctx.lineWidth = 1; ctx.beginPath();
     for (let x = 1; x < s.w; x++) { ctx.moveTo(x * z + .5, 0); ctx.lineTo(x * z + .5, s.h * z); }
     for (let y = 1; y < s.h; y++) { ctx.moveTo(0, y * z + .5); ctx.lineTo(s.w * z, y * z + .5); }
     ctx.stroke();
@@ -263,12 +263,12 @@ function tick(now) {
 }
 
 // ---------- autosave ----------
-let st; function saveSoon() { clearTimeout(st); st = setTimeout(() => { try { localStorage.setItem('lumio-pixel:autosave', C.serialize(state.s)); } catch {} }, 400); }
+let st; function saveSoon() { clearTimeout(st); st = setTimeout(() => { try { localStorage.setItem('pixloom:autosave', C.serialize(state.s)); } catch {} }, 400); }
 
 (function init() {
   let s = null;
   if (location.hash === '#demo') s = demoSprite();
-  else { try { const t = localStorage.getItem('lumio-pixel:autosave'); if (t) s = C.deserialize(t); } catch {} }
+  else { try { const t = localStorage.getItem('pixloom:autosave') || localStorage.getItem('lumio-pixel:autosave'); if (t) s = C.deserialize(t); } catch {} }
   if (!s) s = demoSprite();
   state.s = s; state.l = s.layers.length - 1; fit(); refresh();
   state.playing = true; requestAnimationFrame(tick);

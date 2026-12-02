@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Styles only, no logic changes: the last translucent UI states are now solid colours (button hover/disabled, kbd hints, hidden-layer eye, palette swatch border, canvas grid line).
+- `docs/editor-demo.gif` and `docs/slime.gif` re-rendered from this warm build; they no longer show the pre-1.0.1 navy and pink.
+
 ## 1.0.1
 
 - Restyled: warm charcoal with one orange accent. Solid fills only, no gradients, no glows, no blur. The default palette, the canvas checkerboard and the built-in demo sprite moved to warm and earth tones.

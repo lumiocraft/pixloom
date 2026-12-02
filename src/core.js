@@ -1,4 +1,4 @@
-// Lumio Pixel core: pure functions, no DOM. Runs in the browser and in Node.
+// Lumio Pixloom core: pure functions, no DOM. Runs in the browser and in Node.
 export function createSprite(w = 32, h = 32) {
   return {
     w, h,
@@ -166,13 +166,13 @@ const b64 = (u8) => (typeof Buffer !== 'undefined' ? Buffer.from(u8).toString('b
 const unb64 = (s) => (typeof Buffer !== 'undefined' ? new Uint8ClampedArray(Buffer.from(s, 'base64')) : Uint8ClampedArray.from(atob(s), c => c.charCodeAt(0)));
 export function serialize(s) {
   return JSON.stringify({
-    app: 'lumio-pixel', version: 1, w: s.w, h: s.h, layers: s.layers,
+    app: 'pixloom', version: 1, w: s.w, h: s.h, layers: s.layers,
     frames: s.frames.map(f => ({ delay: f.delay, cels: f.cels.map(c => b64(c)) })),
   });
 }
 export function deserialize(text) {
   const o = JSON.parse(text);
-  if (o.app !== 'lumio-pixel') throw new Error('Not a Lumio Pixel file');
+  if (o.app !== 'pixloom' && o.app !== 'lumio-pixel') throw new Error('Not a Lumio Pixloom file');
   if (!(o.w > 0 && o.h > 0 && o.w <= 512 && o.h <= 512)) throw new Error('Bad canvas size');
   const s = { w: o.w, h: o.h, layers: o.layers.map(l => ({ name: String(l.name), visible: !!l.visible, opacity: Number(l.opacity) })), frames: [] };
   for (const f of o.frames) {

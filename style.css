@@ -4,9 +4,9 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:13px/
 button,select,input{font:inherit;color:inherit}
 button{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 11px;cursor:pointer;transition:.12s}
 button:hover{border-color:var(--accent-gold);background:#3a332b}
-button:disabled{opacity:.4;cursor:default}
+button:disabled{color:#7a756f;background:#24211e;border-color:#2e2a26;cursor:default}
 button.primary{background:var(--accent);border:0;color:#1c0d02;font-weight:700}
-button.primary:hover{opacity:.9}
+button.primary:hover{background:#e26a16}
 .top{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);height:52px}
 .brand{white-space:nowrap;display:flex;gap:10px;align-items:center;font-size:16px}
 .logo{display:grid;grid-template-columns:8px 8px;gap:2px}.logo i{width:8px;height:8px;border-radius:2px}
@@ -17,7 +17,7 @@ button.primary:hover{opacity:.9}
 .tool{width:40px;height:40px;padding:0;display:grid;place-items:center;position:relative}
 .tool svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tool.on{background:var(--accent);color:#1c0d02;border-color:transparent}
-.tool kbd{position:absolute;right:3px;bottom:1px;font-size:9px;opacity:.7}
+.tool kbd{position:absolute;right:3px;bottom:1px;font-size:9px;color:#b7b0a8}
 .stage{display:flex;flex-direction:column;min-width:0}
 .viewport{flex:1;overflow:hidden;position:relative;background:var(--panel);cursor:crosshair}
 .viewport canvas{position:absolute;image-rendering:pixelated;border-radius:2px}
@@ -32,7 +32,7 @@ button.primary:hover{opacity:.9}
 #fg,#bg{width:34px;height:34px;padding:0;border-radius:8px;border:2px solid var(--text)}#fg{position:relative;z-index:1}#bg{border-color:var(--mute);margin-left:-20px;margin-top:16px}
 #picker{margin-left:auto;width:44px;height:30px;border:0;background:none;padding:0}
 .palette{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
-.palette button{aspect-ratio:1;padding:0;border-radius:4px;border:1px solid #0006}
+.palette button{aspect-ratio:1;padding:0;border-radius:4px;border:1px solid #131110}
 .palette button.on{outline:2px solid var(--text);outline-offset:1px}
 label{display:flex;align-items:center;gap:8px;margin:5px 0;color:var(--mute)}
 label input[type=range]{flex:1;accent-color:var(--accent-soft)}label b{color:var(--text);width:14px}
@@ -43,7 +43,7 @@ input[type=number]{width:52px}.chk{gap:6px}.chk input{accent-color:var(--accent-
 .layers li{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;cursor:pointer}
 .layers li.on{border-color:var(--accent-soft)}.layers li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .layers li input[type=range]{width:50px;accent-color:var(--accent-gold)}
-.eye{padding:0 5px;border:0;background:none}.eye.off{opacity:.3}
+.eye{padding:0 5px;border:0;background:none}.eye.off{color:#5f5b54}
 .preview canvas{display:block;margin:0 auto;width:100%;max-width:150px;aspect-ratio:1;image-rendering:pixelated;border-radius:8px;background:var(--panel2)}
 .row{display:flex;gap:10px;margin-top:8px;align-items:center}
 .timeline{height:128px;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:12px;padding:10px 14px}
