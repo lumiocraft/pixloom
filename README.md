@@ -14,6 +14,14 @@ Draw on layers, animate with frames and onion skin, paint with symmetry, then ex
 
 Everything in these images and in the GIF above is real output from the app, captured in headless Chrome by driving the real UI (clicks, strokes, undo).
 
+## Start here
+
+1. Open https://lumiocraft.github.io/pixloom/ in any browser. Nothing to install, no account, nothing is uploaded.
+2. Draw with the pencil, add layers in the layer list, and add frames when you want animation. The symmetry buttons mirror your strokes.
+3. Use Export when the sprite is ready: an animated GIF, a PNG of the current frame, or a spritesheet.
+
+Projects save and reopen as `.lpx` files, and the editor keeps a local autosave in this browser.
+
 ## Colours
 
 Warm charcoal with one orange accent, solid fills only, no gradients. Orange marks the active tool and the primary action; the default palette is warm and earth toned so the art matches the frame.
